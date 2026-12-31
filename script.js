@@ -1,5 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasParticles = document.documentElement.classList.contains('has-particles');
+
     // 1. Sticky Navigation Blur Effect
     const nav = document.querySelector('.glass-nav');
     window.addEventListener('scroll', () => {
@@ -31,7 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // 3. 3D Tilt Effect on Project Cards
-    const tiltCards = document.querySelectorAll('.tilt-card');
+    const canTilt = !reducedMotion && window.matchMedia('(hover: hover)').matches;
+    const tiltCards = canTilt ? document.querySelectorAll('.tilt-card') : [];
 
     tiltCards.forEach(card => {
         const inner = card.querySelector('.card-inner');
@@ -44,16 +48,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
             
-            // Calculate rotation (max 15 degrees)
-            const rotateX = ((y - centerY) / centerY) * -10;
-            const rotateY = ((x - centerX) / centerX) * 10;
+            // Calculate rotation (max 6 degrees)
+            const rotateX = ((y - centerY) / centerY) * -6;
+            const rotateY = ((x - centerX) / centerX) * 6;
+
+            // Light that follows the cursor across the card
+            inner.style.setProperty('--mx', `${x}px`);
+            inner.style.setProperty('--my', `${y}px`);
             
             // Apply transform to inner card, not the wrapper to preserve perspective
             inner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
             inner.style.boxShadow = `
                 ${(x - centerX) / 10 * -1}px 
                 ${(y - centerY) / 10 * -1 + 10}px 
-                30px rgba(0, 242, 254, 0.2)
+                40px rgba(0, 0, 0, 0.45)
             `;
         });
 
@@ -66,7 +74,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // 4. Parallax Background Orbs
-    const orbs = document.querySelectorAll('.orb');
+    // (only shown when WebGL is unavailable and the particle layer can't run)
+    const orbs = hasParticles || reducedMotion ? [] : document.querySelectorAll('.orb');
     
     window.addEventListener('mousemove', (e) => {
         const mouseX = e.clientX / window.innerWidth - 0.5;
@@ -89,6 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mobileMenuBtn && navLinks) {
         mobileMenuBtn.addEventListener('click', () => {
             navLinks.classList.toggle('active');
+            mobileMenuBtn.setAttribute('aria-expanded', navLinks.classList.contains('active'));
             const icon = mobileMenuBtn.querySelector('i');
             if (navLinks.classList.contains('active')) {
                 icon.classList.remove('fa-bars');
@@ -104,6 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
         links.forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
                 const icon = mobileMenuBtn.querySelector('i');
                 if (icon) {
                     icon.classList.remove('fa-xmark');
@@ -146,4 +157,27 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // 7. Magnetic Buttons
+    if (canTilt) {
+        document.querySelectorAll('.btn-primary, .btn-glow').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.translate = `${x * 0.18}px ${y * 0.28}px`;
+            });
+            btn.addEventListener('mouseleave', () => { btn.style.translate = ''; });
+        });
+    }
+
+    // 8. Keyboard access for cards that open the lightbox
+    document.querySelectorAll('.cert-card[role="button"]').forEach(card => {
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                card.click();
+            }
+        });
+    });
 });

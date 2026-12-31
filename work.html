@@ -40,14 +40,14 @@
                 <li><a href="certifications.html">Certifications</a></li>
                 <li><a href="#contact" class="btn-glow">Contact</a></li>
             </ul>
-            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+            <button type="button" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
 
     <main>
         <!-- Hero Header -->
-        <section class="section-padding" style="padding-top: 160px; padding-bottom: 0;">
-            <div class="section-header reveal" style="margin-bottom: 3rem;">
+        <section class="page-hero">
+            <div class="section-header reveal">
                 <p class="subtitle">Video Portfolio & Case Studies</p>
                 <h1>My <span class="text-gradient">Work</span></h1>
                 <p style="max-width: 700px; margin: 1.5rem auto 0 auto; line-height: 1.8;">
@@ -55,13 +55,14 @@
                     visualizations, complete with video documentation and technical retrospectives.
                 </p>
             </div>
+            <div class="shape-stage" data-shape="headset" data-spin aria-hidden="true"></div>
         </section>
 
         <!-- Projects Showcase Section -->
-        <section style="padding: 20px 5% 120px 5%;">
+        <section style="padding: 0 5% 40px 5%;">
             <!-- Categories Filter -->
             <div class="category-filter reveal"
-                style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;">
+                style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0;">
                 <button class="filter-btn active" data-filter="all">All</button>
                 <button class="filter-btn" data-filter="virtual-reality">Virtual Reality</button>
                 <button class="filter-btn" data-filter="augmented-reality">Augmented Reality</button>
@@ -73,9 +74,9 @@
 
                 <!-- Project 0: VR Architectural Walkthrough -->
                 <div id="VR-Arch-Walkthrough" class="work-row reveal" data-category="virtual-reality">
-                    <div class="work-media">
+                    <div class="work-media" data-shape="room" data-at="above">
                         <div class="video-wrapper">
-                            <iframe src="https://www.youtube.com/embed/tWZzR17CTz4" title="VR Architectural Walkthrough"
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/tWZzR17CTz4" title="VR Architectural Walkthrough"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowfullscreen></iframe>
                         </div>
@@ -115,10 +116,10 @@
 
                 <!-- Project: YouTube Short -->
                 <div id="Multiset-VPS" class="work-row reveal" data-category="augmented-reality">
-                    <div class="work-media">
+                    <div class="work-media" data-shape="pin" data-at="above">
                         <div class="video-wrapper"
                             style="padding-bottom: 0; height: auto; aspect-ratio: 9/16; max-width: 320px; margin: 0 auto;">
-                            <iframe src="https://www.youtube.com/embed/Zgs9RUcR2YQ"
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/Zgs9RUcR2YQ"
                                 title="AR VPS Application - Prototype"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowfullscreen></iframe>
@@ -154,9 +155,9 @@
 
                 <!-- Project 1: Astra-Lens -->
                 <div id="Astra-Lens" class="work-row reveal" data-category="virtual-reality">
-                    <div class="work-media">
+                    <div class="work-media" data-shape="planet" data-at="above">
                         <div class="video-wrapper">
-                            <iframe src="https://www.youtube.com/embed/Jf-ltIUvjY0" title="Astra Lens Video"
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/Jf-ltIUvjY0" title="Astra Lens Video"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowfullscreen></iframe>
                         </div>
@@ -183,9 +184,9 @@
 
                 <!-- Project 3: Where Tides Sleep -->
                 <div id="Games" class="work-row reveal" data-category="game-development">
-                    <div class="work-media">
+                    <div class="work-media" data-shape="tides" data-at="above">
                         <div class="video-wrapper">
-                            <iframe src="https://www.youtube.com/embed/Niz1FzMbvI4" title="Where Tides Sleep Video"
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/Niz1FzMbvI4" title="Where Tides Sleep Video"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowfullscreen></iframe>
                         </div>
@@ -211,9 +212,9 @@
 
                 <!-- Project 4: Faceless -->
                 <div class="work-row reveal" data-category="game-development">
-                    <div class="work-media">
+                    <div class="work-media" data-shape="mask" data-at="above">
                         <div class="video-wrapper">
-                            <iframe src="https://www.youtube.com/embed/LsMVgjLEYX4" title="Faceless Video"
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/LsMVgjLEYX4" title="Faceless Video"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowfullscreen></iframe>
                         </div>
@@ -240,9 +241,9 @@
 
                 <!-- Project 5: Flood Runner -->
                 <div class="work-row reveal" data-category="game-development">
-                    <div class="work-media">
+                    <div class="work-media" data-shape="flood" data-at="above">
                         <div class="video-wrapper">
-                            <iframe src="https://www.youtube.com/embed/db7VP1NmSoc" title="Flood Runner Video"
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/db7VP1NmSoc" title="Flood Runner Video"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowfullscreen></iframe>
                         </div>
@@ -268,9 +269,9 @@
 
                 <!-- Project 6: CG & VFX Showreel -->
                 <div class="work-row reveal" data-category="3d-visualization">
-                    <div class="work-media">
+                    <div class="work-media" data-shape="render" data-at="above">
                         <div class="video-wrapper">
-                            <iframe src="https://www.youtube.com/embed/IpGPQLsBXDA" title="CG Visualization Showreel"
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/IpGPQLsBXDA" title="CG Visualization Showreel"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowfullscreen></iframe>
                         </div>
@@ -334,6 +335,7 @@
                         <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
                     </a>
                 </div>
+                <div class="shape-stage" data-shape="links" data-spin aria-hidden="true"></div>
             </div>
         </section>
     </main>
@@ -342,6 +344,7 @@
         <p>© 2026 Aghaz.</p>
     </footer>
 
+    <script src="particles.js"></script>
     <script src="script.js"></script>
 </body>
 

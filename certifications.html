@@ -23,37 +23,6 @@
         /* -------------------------
            Certifications Page Styles
            ------------------------- */
-        .certs-hero {
-            min-height: 40vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            text-align: center;
-            padding: calc(var(--nav-height) + 60px) 5% 60px;
-        }
-
-        .certs-hero .subtitle {
-            margin-bottom: 1.2rem;
-        }
-
-        .certs-hero .page-title {
-            font-family: var(--font-heading);
-            font-size: clamp(2.8rem, 6vw, 5rem);
-            font-weight: 500;
-            letter-spacing: -2px;
-            line-height: 1.05;
-            margin-bottom: 1.5rem;
-        }
-
-        .certs-hero .page-desc {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            font-weight: 300;
-            max-width: 520px;
-            margin: 0 auto;
-        }
-
         /* Stats bar */
         .certs-stats {
             display: flex;
@@ -63,7 +32,7 @@
             border-top: 1px solid var(--glass-border);
             border-bottom: 1px solid var(--glass-border);
             background: rgba(255, 255, 255, 0.01);
-            margin-bottom: 80px;
+            margin-bottom: 40px;
         }
 
         .stat-item {
@@ -91,7 +60,7 @@
 
         /* Certs Grid */
         .certs-section {
-            padding: 0 5% 120px;
+            padding: 0 5% 40px;
         }
 
         .certs-grid {
@@ -108,8 +77,6 @@
             border-radius: var(--radius-lg);
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
             overflow: hidden;
             transition: var(--trans-smooth);
             cursor: pointer;
@@ -226,7 +193,7 @@
         .lightbox-overlay {
             position: fixed;
             inset: 0;
-            z-index: 1000;
+            z-index: 1100;
             background: rgba(0, 0, 0, 0.92);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -401,13 +368,14 @@
                 <li><a href="certifications.html" class="active">Certifications</a></li>
                 <li><a href="#contact" class="btn-glow">Contact</a></li>
             </ul>
-            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+            <button type="button" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
 
     <main>
         <!-- Hero -->
-        <section class="certs-hero reveal">
+        <section class="certs-hero page-hero">
+            <div class="section-header reveal">
             <p class="subtitle">Verified Credentials</p>
             <h1 class="page-title">
                 My <span class="text-gradient">Certifications</span>
@@ -416,6 +384,8 @@
                 A collection of awards and credentials earned across XR competitions, spatial computing events, and
                 industry programmes.
             </p>
+            </div>
+            <div class="shape-stage" data-shape="trophy" data-spin aria-hidden="true"></div>
         </section>
 
         <!-- Stats Bar -->
@@ -436,11 +406,11 @@
 
         <!-- Certificates Grid -->
         <section class="certs-section">
-            <div class="certs-grid" id="certsGrid">
+            <div class="certs-grid" id="certsGrid" data-shape="field" data-at="view">
 
                 <!-- 1: QSI Certificate -->
                 <div class="cert-card reveal" id="cert-qsi" data-src="assets/QSI-SC-26-1426-1776321494889.png"
-                    data-title="QSI Certification" onclick="openLightbox(this)">
+                    data-title="QSI Certification" onclick="openLightbox(this)" tabindex="0" role="button">
                     <div class="cert-img-wrapper">
                         <img src="assets/QSI-SC-26-1426-1776321494889.png" alt="QSI Certificate" loading="lazy">
                         <div class="cert-expand-overlay">
@@ -458,7 +428,7 @@
 
                 <!-- 2: SV Certificate -->
                 <div class="cert-card reveal delay-1" id="cert-sv" data-src="assets/SV certificate_Aghaz.png"
-                    data-title="SV Certificate" onclick="openLightbox(this)">
+                    data-title="SV Certificate" onclick="openLightbox(this)" tabindex="0" role="button">
                     <div class="cert-img-wrapper">
                         <img src="assets/SV certificate_Aghaz.png" alt="SV Certificate" loading="lazy">
                         <div class="cert-expand-overlay">
@@ -478,7 +448,7 @@
                 <!-- 3: XR Jam Futurscape -->
                 <div class="cert-card reveal delay-2" id="cert-futurscape"
                     data-src="assets/MD Aghaz Akhtar - XR Jam Futurscape.png" data-title="XR Jam — Futurscape"
-                    onclick="openLightbox(this)">
+                    onclick="openLightbox(this)" tabindex="0" role="button">
                     <div class="cert-img-wrapper">
                         <img src="assets/MD Aghaz Akhtar - XR Jam Futurscape.png" alt="XR Jam Futurscape Certificate"
                             loading="lazy">
@@ -498,7 +468,7 @@
 
                 <!-- 4: XRCC 2025 -->
                 <div class="cert-card reveal" id="cert-xrcc" data-src="assets/MD Aghaz Akhtar - XRCC 2025.png"
-                    data-title="XRCC 2025 Certificate" onclick="openLightbox(this)">
+                    data-title="XRCC 2025 Certificate" onclick="openLightbox(this)" tabindex="0" role="button">
                     <div class="cert-img-wrapper">
                         <img src="assets/MD Aghaz Akhtar - XRCC 2025.png" alt="XRCC 2025 Certificate" loading="lazy">
                         <div class="cert-expand-overlay">
@@ -518,7 +488,7 @@
                 <!-- 5: GameJamPlus 2025 -->
                 <div class="cert-card reveal delay-1" id="cert-gamejam"
                     data-src="assets/Certificate_MD Aghaz Akhtar - GameJamPlus 2025.png"
-                    data-title="GameJam+ 2025 Certificate" onclick="openLightbox(this)">
+                    data-title="GameJam+ 2025 Certificate" onclick="openLightbox(this)" tabindex="0" role="button">
                     <div class="cert-img-wrapper">
                         <img src="assets/Certificate_MD Aghaz Akhtar - GameJamPlus 2025.png"
                             alt="GameJam+ 2025 Certificate" loading="lazy">
@@ -538,7 +508,7 @@
                 <!-- 6: VC Certificate 2025 -->
                 <div class="cert-card reveal delay-2" id="cert-vc"
                     data-src="assets/VC_Certificate_2025 - MD AGHAZ AKHTAR.png" data-title="VC Certificate 2025"
-                    onclick="openLightbox(this)">
+                    onclick="openLightbox(this)" tabindex="0" role="button">
                     <div class="cert-img-wrapper">
                         <img src="assets/VC_Certificate_2025 - MD AGHAZ AKHTAR.png" alt="VC Certificate 2025"
                             loading="lazy">
@@ -558,7 +528,7 @@
                 <!-- 7: Sunway UnityVerse Assistant -->
                 <div class="cert-card reveal" id="cert-unityverse"
                     data-src="assets/MD Aghaz Akhtar -  Sunway UnityVerse Assistant.png"
-                    data-title="Sunway UnityVerse — Student Assistant" onclick="openLightbox(this)">
+                    data-title="Sunway UnityVerse — Student Assistant" onclick="openLightbox(this)" tabindex="0" role="button">
                     <div class="cert-img-wrapper">
                         <img src="assets/MD Aghaz Akhtar -  Sunway UnityVerse Assistant.png"
                             alt="Sunway UnityVerse Assistant Certificate" loading="lazy">
@@ -630,6 +600,7 @@
                     <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
                 </a>
             </div>
+            <div class="shape-stage" data-shape="links" data-spin aria-hidden="true"></div>
         </div>
     </section>
 
@@ -637,6 +608,7 @@
         <p>&copy; 2026 Aghaz.</p>
     </footer>
 
+    <script src="particles.js"></script>
     <script src="script.js"></script>
     <script>
         // ---- Lightbox Logic ----

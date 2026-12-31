@@ -40,13 +40,13 @@
                 <li><a href="certifications.html">Certifications</a></li>
                 <li><a href="#contact" class="btn-glow">Contact</a></li>
             </ul>
-            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+            <button type="button" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
 
     <main>
         <!-- Hero Header -->
-        <section class="section-padding" style="padding-top: 160px; padding-bottom: 60px;">
+        <section class="page-hero">
             <div class="section-header reveal">
                 <p class="subtitle">Experience & Competencies</p>
                 <h1>My <span class="text-gradient">Tech Stack</span></h1>
@@ -55,13 +55,16 @@
                     gameplay mechanics with a strong foundation in spatial computing.
                 </p>
             </div>
+            <div class="shape-stage" data-shape="cube" data-spin aria-hidden="true"></div>
         </section>
 
         <!-- Tech Matrix Grid -->
-        <section style="padding: 20px 5% 80px 5%;">
-            <div class="tech-grid">
+        <section class="scene-section">
+            <div class="scene">
+                <div class="scene-list">
+                <div class="scene-row" data-shape="code+cube" data-at="row">
                 <!-- Languages -->
-                <div class="tilt-card reveal">
+                <div class="scene-item reveal" data-shape="code" data-at="above">
                     <div class="card-inner tech-card-body">
                         <h3 class="tech-card-title">
                             <i class="fa-solid fa-code text-gradient"></i> Programming Languages
@@ -76,7 +79,7 @@
                 </div>
 
                 <!-- Engines & Softwares -->
-                <div class="tilt-card reveal delay-1">
+                <div class="scene-item reveal delay-1" data-shape="cube" data-at="above">
                     <div class="card-inner tech-card-body">
                         <h3 class="tech-card-title">
                             <i class="fa-solid fa-gamepad text-gradient"></i> Engines & Softwares
@@ -89,8 +92,11 @@
                     </div>
                 </div>
 
+                </div>
+
+                <div class="scene-row" data-shape="headset+network" data-at="row">
                 <!-- SDKs & Libraries -->
-                <div class="tilt-card reveal delay-2">
+                <div class="scene-item reveal delay-2" data-shape="headset" data-at="above">
                     <div class="card-inner tech-card-body">
                         <h3 class="tech-card-title">
                             <i class="fa-solid fa-cubes text-gradient"></i> Libraries & SDKs
@@ -109,7 +115,7 @@
                 </div>
 
                 <!-- Soft Skills -->
-                <div class="tilt-card reveal delay-3">
+                <div class="scene-item reveal delay-3" data-shape="network" data-at="above">
                     <div class="card-inner tech-card-body" style="gap: 1.5rem;">
                         <h3 class="tech-card-title" style="margin-bottom: 0;">
                             <i class="fa-solid fa-user-group text-gradient"></i> Professional Skills
@@ -170,6 +176,8 @@
                     </div>
                 </div>
             </div>
+            </div>
+                </div>
         </section>
 
         <!-- Professional Experience & Projects -->
@@ -180,7 +188,7 @@
                 <p>A history of engineering interactive systems and spatial applications.</p>
             </div>
 
-            <div class="timeline">
+            <div class="timeline" data-shape="helix" data-at="view">
                 <!-- VR Architectural Walkthrough -->
                 <div class="timeline-item right reveal">
                     <div class="timeline-content">
@@ -484,6 +492,7 @@
                         <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
                     </a>
                 </div>
+                <div class="shape-stage" data-shape="links" data-spin aria-hidden="true"></div>
             </div>
         </section>
     </main>
@@ -492,6 +501,7 @@
         <p>© 2026 Aghaz.</p>
     </footer>
 
+    <script src="particles.js"></script>
     <script src="script.js"></script>
 </body>
 
