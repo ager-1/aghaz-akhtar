@@ -98,14 +98,10 @@
     };
 
     const SHAPES = {
-        // Rings that wrap around the portrait on the home page
-        orbit: {
-            yaw: 0, pitch: 0.2, spin: 0.16, parts: [
-                [5, sphere([0, 0, 0], 1.06, 16)],
-                [4.5, ring([0, 0, 0], 1.24, 1.36, 0.17)],
-                [1.8, ring([0, 0, 0], 1.42, 1.44, 0.17)],
-                [1.4, ring([0, 0, 0], 1.55, 1.57, -0.3)],
-                [0.5, sphere([1.5, -0.46, 0], 0.07)]]
+        // Faint dust that thins out from the edge of the portrait on the home page
+        halo: {
+            yaw: 0, pitch: 0, parts: [
+                [1, () => { const a = U(0, TAU), r = 1.01 - 0.11 * Math.log(1 - U(0, 0.98)); return [cos(a) * r, sin(a) * r, 0]; }]]
         },
         headset: {
             yaw: -0.62, pitch: 0.2, sway: 0.4, parts: [
@@ -350,10 +346,9 @@
             vec3 c = h < .55 ? mix(LOW, MID, h/.55) : mix(MID, HIGH, (h-.55)/.45);
             c = mix(c, HIGH, clamp(hot + scan*.7, 0., 1.));
             float a = depth * mix(uFade.x, uFade.y, m) * quiet(s) * (.45 + aR.w*.55 + scan*.5 + hot*.4);
-            if (uOcc.z > 0.) {                                   // pass behind / in front of the portrait
+            if (uOcc.z > 0.) {                                   // never draw over the portrait
                 float inside = 1. - smoothstep(uOcc.z-1.5, uOcc.z+1.5, distance(s, uOcc.xy));
-                float front = step(0., p.z) * smoothstep(.3, .42, (s.y-uOcc.y)/uOcc.z) * step(1.2, length(p));
-                a *= 1. - inside*(1.-front);
+                a *= 1. - inside;
             }
             vColor = vec4(c, clamp(a, 0., 1.));
             gl_PointSize = clamp((.95 + aR.w*1.15 + scan*.7 + hot*.8) * w * uDpr * mix(.85, 1.2, clamp(an.z/300., 0., 1.)), 1., 9.*uDpr);
@@ -467,7 +462,7 @@
             case 'view': return [W / 2, H * 0.52, min(H * 0.42, W * 0.6), 0.8];
             case 'portrait': {
                 const p = el.querySelector('img').getBoundingClientRect();
-                return [p.left + p.width / 2, p.top + p.height / 2, p.width / 2, 1];
+                return [p.left + p.width / 2, p.top + p.height / 2, p.width / 2, 0.3];
             }
         }
         return [r.left + r.width / 2, r.top + r.height / 2, min(r.width, r.height) * 0.42, 1];
@@ -543,8 +538,6 @@
         fill(bufB, points(name));
         progress = reduced ? 1 : 0;
         dragYaw %= TAU;
-        // The hero's rings pass in front of the portrait, so the canvas sits above the page there.
-        canvas.classList.toggle('in-front', to.at === 'portrait');
     }
 
     // Carry the cloud over from the page the visitor just left.

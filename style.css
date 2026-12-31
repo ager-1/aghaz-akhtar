@@ -1627,11 +1627,6 @@ body {
     pointer-events: none;
 }
 
-/* Home hero: rings travel in front of the portrait */
-.particle-canvas.in-front {
-    z-index: 2;
-}
-
 .has-particles .orb,
 .has-particles .glow-grid {
     display: none;
