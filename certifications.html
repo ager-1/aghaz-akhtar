@@ -17,6 +17,7 @@
     <!-- FontAwesome for standard icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Core Styles -->
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) { /* storage blocked: stay dark */ }</script>
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -31,7 +32,7 @@
             padding: 2rem 5%;
             border-top: 1px solid var(--glass-border);
             border-bottom: 1px solid var(--glass-border);
-            background: rgba(255, 255, 255, 0.01);
+            background: rgba(var(--ink), 0.01);
             margin-bottom: 40px;
         }
 
@@ -131,8 +132,8 @@
             gap: 0.6rem;
             padding: 10px 22px;
             border-radius: 50px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(var(--ink), 0.12);
+            border: 1px solid rgba(var(--ink), 0.25);
             color: var(--text-main);
             font-family: var(--font-heading);
             font-size: 0.9rem;
@@ -145,7 +146,7 @@
         }
 
         .cert-expand-overlay .expand-btn:hover {
-            background: rgba(255, 255, 255, 0.22);
+            background: rgba(var(--ink), 0.22);
             transform: scale(1.05);
         }
 
@@ -166,7 +167,7 @@
             font-weight: 400;
             letter-spacing: 1px;
             text-transform: uppercase;
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(var(--ink), 0.04);
             border: 1px solid var(--glass-border);
             color: var(--text-muted);
             width: fit-content;
@@ -251,7 +252,7 @@
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(var(--ink), 0.1);
             border: 1px solid var(--glass-border);
             color: var(--text-main);
             font-size: 1rem;
@@ -263,7 +264,7 @@
         }
 
         .lightbox-close:hover {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(var(--ink), 0.2);
             border-color: var(--glass-border-hover);
             transform: scale(1.1) rotate(90deg);
         }
@@ -276,7 +277,7 @@
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(var(--ink), 0.08);
             border: 1px solid var(--glass-border);
             color: var(--text-main);
             font-size: 1rem;
@@ -289,7 +290,7 @@
         }
 
         .lightbox-nav:hover {
-            background: rgba(255, 255, 255, 0.18);
+            background: rgba(var(--ink), 0.18);
             border-color: var(--glass-border-hover);
         }
 
@@ -368,6 +369,7 @@
                 <li><a href="certifications.html" class="active">Certifications</a></li>
                 <li><a href="#contact" class="btn-glow">Contact</a></li>
             </ul>
+            <button type="button" class="theme-toggle" aria-label="Switch to light mode"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i></button>
             <button type="button" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
         </div>
     </nav>

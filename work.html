@@ -15,6 +15,7 @@
     <!-- FontAwesome for standard icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Core Styles -->
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) { /* storage blocked: stay dark */ }</script>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -40,6 +41,7 @@
                 <li><a href="certifications.html">Certifications</a></li>
                 <li><a href="#contact" class="btn-glow">Contact</a></li>
             </ul>
+            <button type="button" class="theme-toggle" aria-label="Switch to light mode"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i></button>
             <button type="button" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
         </div>
     </nav>

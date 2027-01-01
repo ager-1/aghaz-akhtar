@@ -367,11 +367,12 @@
         }`;
 
     const FS = `
-        precision mediump float; varying vec4 vColor;
+        precision mediump float; varying vec4 vColor; uniform float uLight;
         void main() {
             float d = length(gl_PointCoord - .5);
             float a = vColor.a * smoothstep(.5, .28, d);
-            gl_FragColor = vec4(vColor.rgb * a, a * .6);
+            vec3 c = mix(vColor.rgb, 1. - vColor.rgb, uLight);      // dark ink on light pages
+            gl_FragColor = vec4(c * a, a * mix(.6, 1., uLight));
         }`;
 
     function program(vs, fs) {
@@ -625,6 +626,7 @@
         gl.uniform2f(u.uRes, W, H);
         gl.uniform1f(u.uT, t);
         gl.uniform1f(u.uDpr, dpr);
+        gl.uniform1f(u.uLight, light);
         gl.uniform4f(u.uMouse, mouse.x, mouse.y, mouse.s, 0);
         gl.uniform3fv(u.uWave, waves);
         gl.uniform4fv(u.uQuiet, quietData);
@@ -661,6 +663,8 @@
         gl.drawArrays(gl.POINTS, 0, round(N * quality));
     }
 
+    const isLight = () => document.documentElement.dataset.theme === 'light' ? 1 : 0;
+    let light = isLight();
     let raf = 0, last = 0, time = 0, slow = 0, frames = 0;
     function frame(now) {
         raf = 0;
@@ -671,11 +675,13 @@
         if (el && el !== currentEl) setTarget(el);
         if (!current) return;
 
-        if (!reduced) {
+        if (reduced) light = isLight();
+        else {
             time += dt;
             spin += dt * (dragging ? 0 : 1) + (window.scrollY - lastScroll) * 0.0016;
             progress = min(1, progress + min(gap, 0.6) / MORPH_SECONDS);
             const ease = 1 - exp(-dt * 12);
+            light += (isLight() - light) * ease * 0.6;
             mouse.x += (mouse.tx - mouse.x) * ease;
             mouse.y += (mouse.ty - mouse.y) * ease;
             mouse.s += (mouse.on - mouse.s) * ease * 0.6;
@@ -707,6 +713,7 @@
         bufA = null;
     });
     document.addEventListener('visibilitychange', wake);
+    new MutationObserver(wake).observe(document.documentElement, { attributeFilter: ['data-theme'] });
     window.addEventListener('resize', resize);
     window.addEventListener('scroll', wake, { passive: true });
     window.addEventListener('load', wake);

@@ -14,6 +14,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
+    // Light / dark mode (the saved choice is applied in <head>, before first paint)
+    const root = document.documentElement;
+    const themeToggle = document.querySelector('.theme-toggle');
+    const labelToggle = () => themeToggle.setAttribute('aria-label',
+        `Switch to ${root.dataset.theme === 'light' ? 'dark' : 'light'} mode`);
+    labelToggle();
+    themeToggle.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* storage blocked */ }
+        labelToggle();
+    });
+
+
     // 2. Intersection Observer for Scroll Reveals
     const revealElements = document.querySelectorAll('.reveal');
 
@@ -61,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
             inner.style.boxShadow = `
                 ${(x - centerX) / 10 * -1}px 
                 ${(y - centerY) / 10 * -1 + 10}px 
-                40px rgba(0, 0, 0, 0.45)
+                40px rgba(0, 0, 0, var(--lift-shadow))
             `;
         });
 

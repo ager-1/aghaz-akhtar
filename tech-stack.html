@@ -15,6 +15,7 @@
     <!-- FontAwesome for standard icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Core Styles -->
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) { /* storage blocked: stay dark */ }</script>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -40,6 +41,7 @@
                 <li><a href="certifications.html">Certifications</a></li>
                 <li><a href="#contact" class="btn-glow">Contact</a></li>
             </ul>
+            <button type="button" class="theme-toggle" aria-label="Switch to light mode"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i></button>
             <button type="button" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
@@ -124,7 +126,7 @@
                             <div class="skill-desc-item" style="display: flex; flex-direction: column; gap: 0.35rem;">
                                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                                     <span class="tag-pill"
-                                        style="margin: 0; background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); font-weight: 500; font-size: 0.8rem; padding: 4px 12px;">Team
+                                        style="margin: 0; background: rgba(var(--ink), 0.05); border-color: rgba(var(--ink), 0.1); font-weight: 500; font-size: 0.8rem; padding: 4px 12px;">Team
                                         Leadership</span>
                                 </div>
                                 <p
@@ -137,7 +139,7 @@
                             <div class="skill-desc-item" style="display: flex; flex-direction: column; gap: 0.35rem;">
                                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                                     <span class="tag-pill"
-                                        style="margin: 0; background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); font-weight: 500; font-size: 0.8rem; padding: 4px 12px;">Cross-Functional
+                                        style="margin: 0; background: rgba(var(--ink), 0.05); border-color: rgba(var(--ink), 0.1); font-weight: 500; font-size: 0.8rem; padding: 4px 12px;">Cross-Functional
                                         Collaboration</span>
                                 </div>
                                 <p
@@ -150,7 +152,7 @@
                             <div class="skill-desc-item" style="display: flex; flex-direction: column; gap: 0.35rem;">
                                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                                     <span class="tag-pill"
-                                        style="margin: 0; background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); font-weight: 500; font-size: 0.8rem; padding: 4px 12px;">Technical
+                                        style="margin: 0; background: rgba(var(--ink), 0.05); border-color: rgba(var(--ink), 0.1); font-weight: 500; font-size: 0.8rem; padding: 4px 12px;">Technical
                                         Communication</span>
                                 </div>
                                 <p
@@ -163,7 +165,7 @@
                             <div class="skill-desc-item" style="display: flex; flex-direction: column; gap: 0.35rem;">
                                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                                     <span class="tag-pill"
-                                        style="margin: 0; background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); font-weight: 500; font-size: 0.8rem; padding: 4px 12px;">Agile
+                                        style="margin: 0; background: rgba(var(--ink), 0.05); border-color: rgba(var(--ink), 0.1); font-weight: 500; font-size: 0.8rem; padding: 4px 12px;">Agile
                                         Project Management</span>
                                 </div>
                                 <p
@@ -182,7 +184,7 @@
 
         <!-- Professional Experience & Projects -->
         <section class="section-padding"
-            style="background: rgba(255, 255, 255, 0.01); border-top: 1px solid var(--glass-border);">
+            style="background: rgba(var(--ink), 0.01); border-top: 1px solid var(--glass-border);">
             <div class="section-header reveal">
                 <h2>Technical <span class="text-gradient">Projects & Experience</span></h2>
                 <p>A history of engineering interactive systems and spatial applications.</p>
@@ -344,13 +346,13 @@
                         <div style="text-align: right; min-width: 150px;">
                             <span class="badge" style="margin-bottom: 0.5rem; display: inline-block;">Nov 2024 -
                                 Present</span>
-                            <div style="font-weight: 500; font-size: 1.1rem; color: #fff;">GPA: <span
+                            <div style="font-weight: 500; font-size: 1.1rem; color: var(--text-main);">GPA: <span
                                     class="text-gradient">3.80 / 4.00</span></div>
                         </div>
                     </div>
                     <div style="margin-top: 1rem;">
                         <h4
-                            style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 1rem; font-weight: 500; color: rgba(255,255,255,0.85);">
+                            style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 1rem; font-weight: 500; color: rgba(var(--ink), 0.85);">
                             Related Coursework:</h4>
                         <div class="tech-list">
                             <span class="tag-pill">Advanced VR Technology</span>
@@ -367,7 +369,7 @@
 
         <!-- Leadership & Volunteering -->
         <section class="section-padding"
-            style="background: rgba(255, 255, 255, 0.01); border-top: 1px solid var(--glass-border);">
+            style="background: rgba(var(--ink), 0.01); border-top: 1px solid var(--glass-border);">
             <div class="section-header reveal">
                 <h2>Leadership & <span class="text-gradient">Community</span></h2>
                 <p>Active contributor to graphics, gaming, and immersive tech networks.</p>
