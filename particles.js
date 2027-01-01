@@ -6,6 +6,7 @@
      data-shape="planet"     which shape to form (see SHAPES below)
      data-at="self"          centred in the element (default)
              "above"         floats in the element's top padding
+             "corner"        small, peeking out from behind the card's top-left corner
              "row"           for data-shape="a+b+c": the swarm splits, one shape over each column
              "view"          centred in the viewport
      data-spin               element can be dragged to spin the shape
@@ -318,7 +319,7 @@
 
     const CLOUD_VS = COMMON + `
         attribute vec3 aA, aB; attribute vec4 aR;
-        uniform mat3 uRot; uniform vec3 uFrom, uTo; uniform vec2 uFade;
+        uniform mat3 uRot; uniform vec3 uFrom, uTo; uniform vec2 uFade, uFloor;
         uniform float uP, uVel, uSpacing, uCount;
         void main() {
             float d = aR.x*.45, m = smoothstep(d, d+.55, uP);
@@ -340,7 +341,7 @@
             float h = clamp(p.y*.62 + .5, 0., 1.);
             vec3 c = h < .55 ? mix(LOW, MID, h/.55) : mix(MID, HIGH, (h-.55)/.45);
             c = mix(c, HIGH, clamp(hot + scan*.7, 0., 1.));
-            float a = depth * mix(uFade.x, uFade.y, m) * quiet(s) * (.45 + aR.w*.55 + scan*.5 + hot*.4);
+            float a = depth * mix(uFade.x, uFade.y, m) * max(quiet(s), mix(uFloor.x, uFloor.y, m)) * (.45 + aR.w*.55 + scan*.5 + hot*.4);
             if (uOcc.z > 0.) {                                   // never draw over the portrait
                 float inside = 1. - smoothstep(uOcc.z-1.5, uOcc.z+1.5, distance(s, uOcc.xy));
                 a *= 1. - inside;
@@ -450,10 +451,15 @@
         const unit = small ? 80 : 92;
         switch (at) {
             case 'above': return [r.left + r.width / 2, r.top + parseFloat(getComputedStyle(el).paddingTop) - unit * 1.02, unit, 1];
+            case 'corner': {
+                const u = small ? 42 : 48, pad = parseFloat(getComputedStyle(el).paddingTop);
+                return [max(r.left + u * 0.6, u * 1.35), r.top + pad - u * 0.62, u, 1];
+            }
             case 'row': {
-                const item = el.firstElementChild, pad = parseFloat(getComputedStyle(item).paddingTop);
-                const step = (el.lastElementChild.getBoundingClientRect().left - r.left) / (el.children.length - 1);
-                return [r.left + r.width / 2, r.top + pad - unit * 1.02, unit, 1, step / unit];
+                // Centre of the whole row of shapes, each placed as its column asks.
+                const [x, y, u, fade] = locate(el.firstElementChild);
+                const span = el.lastElementChild.getBoundingClientRect().left - r.left;
+                return [x + span / 2, y, u, fade, span / (el.children.length - 1) / u];
             }
             case 'view': return [W / 2, H * 0.52, min(H * 0.42, W * 0.6), 0.8];
             case 'portrait': {
@@ -463,6 +469,10 @@
         }
         return [r.left + r.width / 2, r.top + r.height / 2, min(r.width, r.height) * 0.42, 1];
     }
+
+    // How visible a shape stays behind text blocks: corner shapes stay solid, since the card hides the rest.
+    const floorOf = ({ el, at }) =>
+        el && (at === 'corner' || (at === 'row' && el.firstElementChild.dataset.at === 'corner')) ? 1 : 0;
 
     function choose() {
         let best = null, score = Infinity;
@@ -648,6 +658,7 @@
         gl.uniform3f(u.uFrom, a[0], a[1], a[2]);
         gl.uniform3f(u.uTo, b[0], b[1], b[2]);
         gl.uniform2f(u.uFade, a[3], b[3]);
+        gl.uniform2f(u.uFloor, floorOf(from), floorOf(to));
         gl.uniform1f(u.uP, progress);
         gl.uniform1f(u.uSpacing, b[4] || 0);
         gl.uniform1f(u.uCount, columns(current));

@@ -1871,11 +1871,16 @@ body {
     padding: 196px 0 2.5rem;
 }
 
+/* Small shape tucked behind the top-left corner: needs less headroom */
+.scene-item[data-at="corner"] {
+    padding-top: 100px;
+}
+
 /* Items side by side; stacks to single items on small screens */
 .scene-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4rem;
+    gap: 2.5rem;
     width: min(1140px, 90vw);
     margin-left: 50%;
     transform: translateX(-50%);
@@ -1972,6 +1977,27 @@ body {
 .scene-item .tech-card-title {
     border: 0;
     padding: 0;
+}
+
+/* Skill cards: solid, so the corner shape tucks behind them */
+.scene-item[data-at="corner"] {
+    display: grid;
+}
+
+.scene-item .card-inner.tech-card-body {
+    padding: 2.25rem;
+    background: linear-gradient(var(--glass-bg), var(--glass-bg)) var(--bg-dark);
+    border: 1px solid var(--glass-border);
+}
+
+.scene-item .card-inner.tech-card-body:hover {
+    border-color: var(--glass-border-hover);
+}
+
+@media (max-width: 480px) {
+    .scene-item .card-inner.tech-card-body {
+        padding: 1.75rem 1.25rem;
+    }
 }
 
 /* Contact: centred, no box */
@@ -2229,6 +2255,10 @@ body {
     .scene-item,
     .doc-header[data-shape] {
         padding-top: 176px;
+    }
+
+    .scene-item[data-at="corner"] {
+        padding-top: 88px;
     }
 
     .scene-row {
