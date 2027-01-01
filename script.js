@@ -25,6 +25,12 @@ document.addEventListener('DOMContentLoaded', () => {
         try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* storage blocked */ }
         labelToggle();
     });
+    // Going Back can restore a page from memory, still in the theme it was left in
+    window.addEventListener('pageshow', (e) => {
+        if (!e.persisted) return;
+        try { root.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (err) { /* storage blocked */ }
+        labelToggle();
+    });
 
 
     // 2. Intersection Observer for Scroll Reveals

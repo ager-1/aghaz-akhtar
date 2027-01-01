@@ -1747,14 +1747,6 @@ body {
 /* -------------------
    Particle Layer (see particles.js)
    ------------------- */
-@view-transition {
-    navigation: auto;
-}
-
-.glass-nav {
-    view-transition-name: site-nav;
-}
-
 .particle-canvas {
     position: fixed;
     inset: 0;
@@ -2274,9 +2266,5 @@ body {
         animation: none !important;
         transition-duration: 0.01ms !important;
         transition-delay: 0s !important;
-    }
-
-    @view-transition {
-        navigation: none;
     }
 }
