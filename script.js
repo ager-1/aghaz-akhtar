@@ -193,4 +193,26 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // 9. Constellation timeline: one star's note open at a time
+    const stars = document.querySelectorAll('.star');
+    const openStar = (star) => {
+        stars.forEach(s => s.classList.toggle('open', s === star));
+        const index = String([...stars].indexOf(star));
+        document.querySelectorAll('.web[data-star]').forEach(w => w.classList.toggle('lit', w.dataset.star === index));
+    };
+
+    stars.forEach(star => {
+        const btn = star.querySelector('.star-btn');
+        star.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') openStar(star); });
+        star.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') openStar(null); });
+        btn.addEventListener('focus', () => openStar(star));
+        btn.addEventListener('blur', () => { if (star.classList.contains('open')) openStar(null); });
+        btn.addEventListener('click', () => openStar(star));
+    });
+
+    if (stars.length) {
+        document.addEventListener('click', (e) => { if (!e.target.closest('.star')) openStar(null); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openStar(null); });
+    }
 });

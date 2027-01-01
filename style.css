@@ -427,7 +427,7 @@ body {
     left: 50%;
     transform: translate(-50%, -50%);
     width: 420px;
-    height: 420px;
+    height: 370px;
     object-fit: cover;
     border-radius: 50%;
     border: 2px solid var(--glass-border);
@@ -887,162 +887,257 @@ body {
     border-color: var(--glass-border-hover);
 }
 
-/* Timeline Layout */
-.timeline {
+/* Constellation timeline: projects as stars, oldest to newest */
+.constellation {
     position: relative;
-    max-width: 1000px;
+    max-width: 1100px;
+    height: 440px;
     margin: 0 auto;
-    padding: 2rem 0;
+    container-type: inline-size;
 }
 
-.timeline::after {
-    content: '';
-    position: absolute;
-    width: 2px;
-    background: var(--glass-border);
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    margin-left: -1px;
-}
-
-.timeline-item {
-    padding: 10px 40px;
-    position: relative;
-    background-color: inherit;
-    width: 50%;
-    margin-bottom: 2rem;
-}
-
-.timeline-item::after {
-    content: '';
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    left: 0;
-    right: auto;
-    background-color: var(--bg-dark);
-    border: 2px solid var(--text-muted);
-    top: 25px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    z-index: 1;
-    transition: var(--trans-smooth);
-}
-
-.timeline-item.left {
-    left: 50%;
-}
-
-.timeline-item.right {
-    left: 0;
-}
-
-.timeline-item.right::after {
-    left: 100%;
-    right: auto;
-    transform: translateX(-50%);
-}
-
-.timeline-content {
-    padding: 2rem;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-md);
-    transition: var(--trans-smooth);
-}
-
-.timeline-item:hover .timeline-content {
-    border-color: var(--glass-border-hover);
-    background: var(--glass-bg-hover);
-}
-
-.timeline-item:hover::after {
-    border-color: rgb(var(--ink));
-    box-shadow: 0 0 10px rgba(var(--ink), 0.5);
-}
-
-.timeline-date {
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 0.5rem;
-}
-
-.timeline-content h3 {
-    font-family: var(--font-heading);
-    font-size: 1.4rem;
-    font-weight: 500;
-    letter-spacing: -0.5px;
-    margin-bottom: 0.25rem;
-}
-
-.timeline-role {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    margin-bottom: 1rem;
-    font-weight: 300;
-}
-
-.timeline-details {
+.constellation ol {
     list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
 }
 
-.timeline-details li {
-    font-size: 0.95rem;
+.constellation-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.constellation-lines path {
+    fill: none;
+    stroke: rgba(var(--ink), 0.14);
+    stroke-width: 1px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    transition: stroke 0.3s ease;
+}
+
+.constellation-lines .web.lit {
+    stroke: rgba(var(--ink), 0.6);
+}
+
+/* The route through the projects in date order */
+.constellation-lines .route {
+    stroke: rgba(var(--ink), 0.42);
+}
+
+/* Background stars: zero-length strokes, so they stay round when the web stretches */
+.constellation-lines .node {
+    stroke: rgba(var(--ink), 0.45);
+    stroke-width: 3px;
+}
+
+.constellation-lines .node.big {
+    stroke: rgba(var(--ink), 0.7);
+    stroke-width: 4.5px;
+}
+
+.constellation-lines .narrow {
+    display: none;
+}
+
+.star {
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+}
+
+.star.open {
+    z-index: 2;
+}
+
+.star-btn {
+    position: absolute;
+    left: -22px;
+    top: -22px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.star-dot,
+.star-dot::before {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.star-dot {
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 14px 2px rgba(var(--ink), 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Four-point flare */
+.star-dot::before {
+    content: '';
+    width: calc(var(--size) * 5);
+    height: calc(var(--size) * 5);
+    background:
+        linear-gradient(90deg, transparent, rgba(var(--ink), 0.7), transparent) center / 100% 1px no-repeat,
+        linear-gradient(transparent, rgba(var(--ink), 0.7), transparent) center / 1px 100% no-repeat;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+.star:nth-child(even) .star-dot::before {
+    animation-delay: -2.3s;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+}
+
+.star.open .star-dot {
+    transform: translate(-50%, -50%) scale(1.5);
+    box-shadow: 0 0 26px 6px rgba(var(--ink), 0.45);
+}
+
+.star-label {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 170px;
+    transform: translateX(-50%);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.star-label small {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 400;
     color: var(--text-muted);
-    position: relative;
-    padding-left: 1.25rem;
-    line-height: 1.5;
 }
 
-.timeline-details li::before {
-    content: '•';
+/* The label sits outside the zigzag, the two-line note opens inside it */
+.star.peak .star-label {
+    top: auto;
+    bottom: 100%;
+}
+
+.star-info {
     position: absolute;
     left: 0;
+    bottom: 24px;
+    transform: translate(-50%, 6px);
+    padding: 0.8rem 1.1rem;
+    border: 1px solid var(--glass-border-hover);
+    border-radius: 12px;
+    background: var(--bg-dark);
     color: var(--text-main);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    text-align: center;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
 }
 
-.timeline-tech-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
+.star-info span {
+    display: block;
 }
 
-.timeline-tech-tags span {
-    font-size: 0.75rem;
+.star-info span + span {
     color: var(--text-muted);
-    border: 1px solid var(--glass-border);
-    padding: 3px 8px;
-    border-radius: 4px;
 }
 
-/* Responsiveness for Timeline */
-@media (max-width: 768px) {
-    .timeline::after {
-        left: 31px;
+.star.peak .star-info {
+    top: 24px;
+    bottom: auto;
+}
+
+.star.open .star-info {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* Keep the outer notes inside the page */
+.star.first .star-info {
+    left: -60px;
+    transform: translate(0, 6px);
+}
+
+.star.last .star-info {
+    left: auto;
+    right: -60px;
+    transform: translate(0, 6px);
+}
+
+.star.first.open .star-info,
+.star.last.open .star-info {
+    transform: none;
+}
+
+/* Small screens: the constellation runs top to bottom */
+@media (max-width: 900px) {
+    .constellation {
+        max-width: 420px;
+        height: 620px;
     }
 
-    .timeline-item {
-        width: 100%;
-        padding-left: 70px;
-        padding-right: 25px;
+    .constellation-lines .wide {
+        display: none;
     }
 
-    .timeline-item.left,
-    .timeline-item.right {
-        left: 0;
+    .constellation-lines .narrow {
+        display: inline;
     }
 
-    .timeline-item::after {
-        left: 31px !important;
-        right: auto !important;
+    .star {
+        left: calc(var(--mx) * 1%);
+        top: calc(var(--my) * 1%);
+    }
+
+    .star .star-label,
+    .star.peak .star-label {
+        left: 100%;
+        top: 50%;
+        bottom: auto;
+        width: 210px;
+        transform: translateY(-50%);
+        text-align: left;
+    }
+
+    /* Notes line up with the column's left edge, so they never run off screen */
+    .star .star-info,
+    .star.peak .star-info,
+    .star.first .star-info,
+    .star.last .star-info {
+        left: calc(var(--mx) * -1cqw);
+        right: auto;
+        top: 26px;
+        bottom: auto;
+        padding: 0.7rem 0.9rem;
+        font-size: 0.82rem;
+        text-align: left;
+        transform: translate(0, 6px);
+    }
+
+    .star.last .star-info {
+        top: auto;
+        bottom: 26px;
+    }
+
+    .star.open .star-info {
+        transform: none;
     }
 }
 
@@ -2084,19 +2179,9 @@ body {
     font-size: 0.8rem;
 }
 
-.contact-label,
-.timeline-date {
+.contact-label {
     text-transform: none;
     letter-spacing: 0;
-}
-
-.timeline-date {
-    color: var(--text-main);
-}
-
-.timeline-item:hover::after {
-    border-color: var(--accent);
-    box-shadow: 0 0 14px rgba(var(--ink), 0.5);
 }
 
 /* Cursor-following light on cards (position set in script.js) */

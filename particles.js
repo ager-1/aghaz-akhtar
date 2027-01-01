@@ -225,11 +225,6 @@
                 [1.6, box([0, -0.76, 0], [0.32, 0.13, 0.32], 0.2)],
                 [1.8, () => { const s = pick([-1, 1]), a = U(-PI * 0.62, PI * 0.62), b = U(0, TAU), q = 0.26 + 0.035 * cos(b); return [s * (0.5 + q * cos(a)), 0.38 + q * sin(a), 0.035 * sin(b)]; }]]
         },
-        helix: {
-            yaw: 0, pitch: 0.08, spin: 0.25, parts: [
-                [4, () => { const y = U(-1.25, 1.25), a = y * 4.6 + pick([0, PI]); return [0.42 * cos(a) + U(-0.02, 0.02), y + U(-0.02, 0.02), 0.42 * sin(a) + U(-0.02, 0.02)]; }],
-                [2, () => { const y = round(U(-1.25, 1.25) * 9) / 9, a = y * 4.6, t = U(-0.42, 0.42); return [t * cos(a), y, t * sin(a)]; }]]
-        },
         corridor: {
             yaw: 0.32, pitch: 0.16, sway: 0.25, parts: [
                 [4, () => { const z = round(U(-4, 4)) * 0.3, a = [-0.55, -0.55, z], b = [0.55, -0.55, z], c = [0.55, 0.6, z], d = [-0.55, 0.6, z]; return pick([line(a, b), line(b, c), line(c, d), line(d, a)])(); }],
@@ -445,7 +440,7 @@
     };
     const anchors = visibleSet('[data-shape]');
     const quietEls = visibleSet('.hero-content, .section-header, .work-info, .filter-btn, .doc-header, .doc-back-btn, .doc-card, ' +
-        '.contact-info, .contact-links, .card-inner, .cert-card, .certs-stats, .timeline-content, .tech-card-title, .tech-list, ' +
+        '.contact-info, .contact-links, .card-inner, .cert-card, .certs-stats, .star-label, .tech-card-title, .tech-list, ' +
         '.skills-desc-list');
 
     // Where a shape lives on screen: x, y, pixels-per-unit, opacity
